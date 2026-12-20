@@ -1916,7 +1916,7 @@ body[data-modal-overlay-open]
   background-color: transparent;
 }
 
-/* The same beside the open workspace list: square left corners, so no rounded notch is left against the list's seam. */
+/* Beside the open workspace list the card keeps its rounded left corners and drops the light seam line, whose abrupt end read as a sharp edge. */
 [data-shell-card]
   [data-workspace-shell-content]:not(
     [data-shell-card-inset-left],
@@ -1924,8 +1924,7 @@ body[data-modal-overlay-open]
     [data-shell-card-settings],
     [data-shell-card-page]
   ) {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
+  border-left-color: transparent;
 }
 
 /* Beside an open left sidebar the card meets its seam, so its left corners are square like the right ones next to the right sidebar. */

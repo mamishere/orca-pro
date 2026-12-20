@@ -2044,9 +2044,9 @@ body[data-modal-overlay-open]
   border-top-right-radius: 0;
 }
 
-/* Keep a bottom frame band, above the status bar too, so the rounded bottom corners stay framed.
+/* Without the status bar below, keep a bottom frame band so the rounded bottom corners stay framed.
    Driven by React data attributes rather than root :has() selectors so DOM edits inside panes never trigger shell-wide invalidation. */
-.app-shell-frame[data-shell-card]
+.app-shell-frame[data-shell-card][data-shell-card-no-status-bar]
   :is([data-workspace-shell-content]:not([data-shell-card-settings]), [data-settings-card]) {
   margin-bottom: var(--shell-card-inset);
 }

@@ -364,7 +364,8 @@ export function MarkdownListItem({
   children?: React.ReactNode
 }): React.JSX.Element {
   const listDir = useContext(MarkdownListDirectionContext)
-  const itemDir = markdownNodeDirection(node, { skipNestedLists: true, majority: true })
+  // Why: like a paragraph, an item with any Persian letter reads right to left even when English words outnumber them.
+  const itemDir = markdownNodeDirection(node, { skipNestedLists: true })
   // Why: the <li> keeps the list's direction so its marker, number and checkbox stay on the list's edge.
   const mixedInList = itemDir !== undefined && listDir !== undefined && itemDir !== listDir
   return (

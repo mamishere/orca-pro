@@ -42,7 +42,9 @@ function BidiChat(): React.JSX.Element {
       <div data-bidi-list>
         <NativeChatMarkdown
           variant="document"
-          content={'- Skill ها را باز می‌کند.\n- Plan هم Skill نیست و یک گزینه است.'}
+          content={
+            '- Skill ها را باز می‌کند.\n- Plan هم Skill نیست و یک گزینه است.\n- **Run Immediately** را انتخاب کن (نه Ask Before Running).'
+          }
         />
       </div>
       <div data-bidi-compact>

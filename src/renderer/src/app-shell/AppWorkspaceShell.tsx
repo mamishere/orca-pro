@@ -141,13 +141,13 @@ export function AppWorkspaceShell(props: {
   const scrollAnchorRef = useRef<VirtualizedScrollAnchor>(null)
   const sidebarScrollRefs = { scrollOffsetRef, scrollAnchorRef }
   const { setOpenWithFocus } = floatingWorkspace
-  // The rail carries the floating-button launcher; without a visible rail it stays floating so it is never unreachable.
+  // The rail, docked or auto-hidden, carries the floating-button launcher; with no rail it stays floating so it is never unreachable.
   const launcherOnRail =
     useAppStoreKey(
       'settings',
       (settings) =>
         (settings?.floatingTerminalTriggerLocation ?? 'floating-button') === 'floating-button'
-    ) && layout.appRailWidth > 0
+    ) && layout.appRailVisible
   // `orca plugin shot` captures the right sidebar, which the parked launcher floats over.
   const capturingPluginShot = usePluginViewCaptureStore((s) => s.capturing)
   const toggleFloatingWorkspace = useCallback(

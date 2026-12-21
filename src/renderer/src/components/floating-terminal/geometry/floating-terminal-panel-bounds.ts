@@ -123,7 +123,14 @@ export function clampFloatingTerminalBounds(
 }
 
 export function isFloatingTerminalDocumentFullScreen(): boolean {
-  return typeof document !== 'undefined' && document.fullscreenElement !== null
+  if (typeof document === 'undefined') {
+    return false
+  }
+  // A macOS Space full screen window fills the screen even when the document reports no fullscreen element.
+  return (
+    document.fullscreenElement !== null ||
+    (window.innerWidth === window.screen.width && window.innerHeight === window.screen.height)
+  )
 }
 
 export function getMaximizedFloatingTerminalBounds(): FloatingTerminalPanelBounds {

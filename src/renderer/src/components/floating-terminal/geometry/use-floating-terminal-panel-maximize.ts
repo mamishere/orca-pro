@@ -126,7 +126,11 @@ export function useFloatingTerminalPanelMaximize({
       }
     }
     document.addEventListener('fullscreenchange', syncFullScreen)
-    return () => document.removeEventListener('fullscreenchange', syncFullScreen)
+    window.addEventListener('resize', syncFullScreen)
+    return () => {
+      document.removeEventListener('fullscreenchange', syncFullScreen)
+      window.removeEventListener('resize', syncFullScreen)
+    }
   }, [maximized, setBounds])
 
   useEffect(() => {

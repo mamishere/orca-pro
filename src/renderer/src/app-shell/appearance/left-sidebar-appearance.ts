@@ -19,6 +19,8 @@ export type LeftSidebarStyleVariables = CSSProperties & Record<`--${string}`, st
 /** Root variable holding the host pill outline mix measured for the tinted sidebar's colors. */
 export const TINTED_HOST_PILL_OUTLINE_MIX_TOKEN = '--worktree-tinted-host-pill-outline-mix'
 
+const ORCA_PRO_HONOR_SIDEBAR_TINT = false as boolean
+
 function buildTintedSurfaceVariables(background: string): LeftSidebarStyleVariables {
   const foreground = 'var(--foreground)'
   const accent = `color-mix(in srgb, ${foreground} 9%, ${background})`
@@ -52,7 +54,8 @@ function buildTintedSurfaceVariables(background: string): LeftSidebarStyleVariab
 export function resolveLeftSidebarStyleVariables(
   settings: LeftSidebarAppearanceSettings | null | undefined
 ): LeftSidebarStyleVariables | undefined {
-  if (settings?.leftSidebarAppearanceMode !== 'tinted') {
+  // Orca Pro: the left list always matches the right sidebar, so the tint is ignored.
+  if (!ORCA_PRO_HONOR_SIDEBAR_TINT || settings?.leftSidebarAppearanceMode !== 'tinted') {
     return undefined
   }
   const tintColor = normalizeLeftSidebarTintColor(settings.leftSidebarTintColor)

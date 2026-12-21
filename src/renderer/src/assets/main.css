@@ -608,7 +608,7 @@
   --chart-4: var(--color-blue-700);
   --chart-5: var(--color-blue-800);
   /* Mirror light mode’s lifted worktree sidebar above the dark canvas. */
-  --worktree-sidebar: #2d2d2d;
+  --worktree-sidebar: var(--sidebar);
   --worktree-sidebar-foreground: #f0f0f0;
   --worktree-sidebar-accent: #353535;
   --worktree-sidebar-accent-foreground: #f0f0f0;

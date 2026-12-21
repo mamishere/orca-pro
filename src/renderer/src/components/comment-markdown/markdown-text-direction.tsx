@@ -8,6 +8,7 @@ import {
   RTL_LETTER_PATTERN,
   type TextDirection
 } from '../../../../shared/text/first-strong-text-direction'
+import { hasProseLetter } from '@/lib/text/prose-direction'
 import { orderedListWideNumberIndent } from './markdown-ordered-list-indent'
 
 const URL_OR_PATH_PATTERN = /^(?:https?:\/\/|file:\/\/|\/|\.\.?\/|[A-Za-z]:\\)/i
@@ -167,7 +168,7 @@ export function markdownNodeDirection(
     return undefined
   }
   const text = parts.join('')
-  if (!options?.majority && RTL_LETTER_PATTERN.test(text)) {
+  if (!options?.majority && hasProseLetter(text, RTL_LETTER_PATTERN)) {
     return 'rtl'
   }
   return detectMarkdownTextDirection(text)
